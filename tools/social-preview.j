@@ -45,6 +45,7 @@ use io;
 use os;
 use strings;
 use convert;
+use math;
 use toml;
 use json;
 use yaml;
@@ -254,20 +255,20 @@ func render(faces as Faces, b as Brand, c as Card) {
         $textX = MARGIN;
         $logoX = WIDTH - MARGIN - LOGO_SIZE;
     }
-    def lineHeight as int init convert.toInt($textSize * 3 / 2);
+    def lineHeight as int init math.trunc($textSize * 3 / 2);
     def gap as int init 40;
     # The block: scope, name, an accent rule, the description. Centred
     # vertically; y values are baselines.
     def blockHeight as int init SCOPE_SIZE + 16 + $nameSize + $gap + 6 + $gap +
         len($lines) * $lineHeight;
-    def y as int init convert.toInt((HEIGHT - $blockHeight) / 2) + SCOPE_SIZE;
+    def y as int init math.trunc((HEIGHT - $blockHeight) / 2) + SCOPE_SIZE;
     def out as list of string init [];
     $out[] = '<svg xmlns="http://www.w3.org/2000/svg" width="' + convert.toString(WIDTH) +
         '" height="' + convert.toString(HEIGHT) + '" viewBox="0 0 ' + convert.toString(WIDTH) +
         " " + convert.toString(HEIGHT) + '">';
     $out[] = '<rect width="100%" height="100%" fill="' + $b.background + '"/>';
     $out[] = '<svg x="' + convert.toString($logoX) + '" y="' +
-        convert.toString(convert.toInt((HEIGHT - LOGO_SIZE) / 2)) + '" width="' +
+        convert.toString(math.trunc((HEIGHT - LOGO_SIZE) / 2)) + '" width="' +
         convert.toString(LOGO_SIZE) + '" height="' + convert.toString(LOGO_SIZE) + '" viewBox="' +
         $b.viewBox + '">' + $b.logo + "</svg>";
     $out[] = '<g font-family="DejaVu Sans">';
@@ -280,13 +281,7 @@ func render(faces as Faces, b as Brand, c as Card) {
     $y = $y + 6 + $gap;
     for (def line in $lines) {
         $y = $y + $lineHeight;
-        $out[] = textAt(
-            $textX,
-            $y - convert.toInt($lineHeight / 4),
-            $textSize,
-            $b.text,
-            false,
-            $line);
+        $out[] = textAt($textX, $y - math.trunc($lineHeight / 4), $textSize, $b.text, false, $line);
     }
     $out[] = "</g>";
     $out[] = "</svg>";
