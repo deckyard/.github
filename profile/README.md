@@ -38,50 +38,52 @@ live in Deckyard's sister organisation, [Skiffyard](https://github.com/skiffyard
 | 5 | [`@deckyard/codehost`](https://github.com/deckyard/deck-codehost) | One API over GitHub, GitLab and Forgejo: repositories, issues, pull and merge requests, releases, branches, tags, files and commit statuses |
 | 6 | [`@deckyard/discord`](https://github.com/deckyard/deck-discord) | Post messages to a Discord channel through a webhook |
 | 7 | [`@deckyard/docker`](https://github.com/deckyard/deck-docker) | A client for the Docker Engine API (and Podman's): containers, images, networks, volumes, exec and system |
-| 8 | [`@deckyard/epub`](https://github.com/deckyard/deck-epub) | Read and write EPUB books: metadata, chapters, table of contents, images and styles |
-| 9 | [`@deckyard/escl`](https://github.com/deckyard/deck-escl) | Network document scanners over eSCL (AirScan, Mopria): discovery, capabilities, scans to pages, files or PDF |
-| 10 | [`@deckyard/exif`](https://github.com/deckyard/deck-exif) | Read, change and strip EXIF metadata in JPEG, PNG and WebP: tags, GPS, dates, thumbnails and privacy stripping |
-| 11 | [`@deckyard/fhir`](https://github.com/deckyard/deck-fhir) | An HL7 FHIR R4 / R5 REST client: search with paging, versioned updates, transactions, operations, SMART backend services |
-| 12 | [`@deckyard/forensicgenetics`](https://github.com/deckyard/deck-forensicgenetics) | STR match probabilities, kinship and paternity likelihood ratios, pedigrees, mtDNA / Y-STR lineage markers |
-| 13 | [`@deckyard/forgejo`](https://github.com/deckyard/deck-forgejo) | Forgejo REST API (Codeberg or self-hosted): repositories, issues, pull requests, releases with assets, files |
-| 14 | [`@deckyard/frigate`](https://github.com/deckyard/deck-frigate) | Frigate NVR REST API: events, review items, recordings, clips and snapshots, exports, camera switches, config and stats |
-| 15 | [`@deckyard/fsm`](https://github.com/deckyard/deck-fsm) | Finite state machines: guards, hooks, definition checks, TOML/YAML/JSON loading, Mermaid and Graphviz diagrams |
-| 16 | [`@deckyard/gemini`](https://github.com/deckyard/deck-gemini) | A client for the Google Gemini API: generate content with tools, structured output and thinking, embeddings, files, context caching |
-| 17 | [`@deckyard/geo`](https://github.com/deckyard/deck-geo) | GPX, KML, KMZ, GeoJSON and GML over one point model, with geodesy, track statistics, geohashes and map tiles |
-| 18 | [`@deckyard/git`](https://github.com/deckyard/deck-git) | Git repositories through the git command line: status, history, branches and remotes, hardened for untrusted input |
-| 19 | [`@deckyard/github`](https://github.com/deckyard/deck-github) | A client for the GitHub REST and GraphQL API: repositories, issues, pull requests, releases with assets, branches, tags, files and Actions |
-| 20 | [`@deckyard/gitlab`](https://github.com/deckyard/deck-gitlab) | A client for the GitLab REST and GraphQL API: projects, issues, merge requests, pipelines, releases, branches, tags and files |
-| 21 | [`@deckyard/gotify`](https://github.com/deckyard/deck-gotify) | Push notifications to a Gotify server |
-| 22 | [`@deckyard/hl7`](https://github.com/deckyard/deck-hl7) | HL7 v2 messages: parse, read and build with terser paths, acknowledgements, and an MLLP client and server |
-| 23 | [`@deckyard/influxdb`](https://github.com/deckyard/deck-influxdb) | InfluxDB 1.x, 2.x and 3.x: line-protocol writes, InfluxQL and Flux queries |
-| 24 | [`@deckyard/jellyfin`](https://github.com/deckyard/deck-jellyfin) | A client for the Jellyfin media server: libraries, search, resume and next up, played marks, images, users, tasks, sessions |
-| 25 | [`@deckyard/jsonpath`](https://github.com/deckyard/deck-jsonpath) | RFC 9535 JSONPath queries, checked against the official compliance test suite |
-| 26 | [`@deckyard/jsonschema`](https://github.com/deckyard/deck-jsonschema) | Validate JSON values against JSON Schema draft 2020-12, checked against the official test suite |
-| 27 | [`@deckyard/koofr`](https://github.com/deckyard/deck-koofr) | A client for the Koofr cloud storage API: mounts, files, search, public links, receivers and the trash |
-| 28 | [`@deckyard/mactelnet`](https://github.com/deckyard/deck-mactelnet) | MAC-Telnet: a RouterOS console by MAC address, to bootstrap a router with no IP |
-| 29 | [`@deckyard/magick`](https://github.com/deckyard/deck-magick) | Image processing through the ImageMagick 7 command line, with safe defaults for untrusted images |
-| 30 | [`@deckyard/mikrotik`](https://github.com/deckyard/deck-mikrotik) | The MikroTik RouterOS API: commands, queries and /listen streams over TCP or api-ssl |
-| 31 | [`@deckyard/money`](https://github.com/deckyard/deck-money) | Exact currency amounts in minor units: ISO 4217 currencies, rounding modes, allocation, exchange |
-| 32 | [`@deckyard/mp3`](https://github.com/deckyard/deck-mp3) | ID3v2.2/2.3/2.4 and ID3v1.1 tags, artwork, MPEG frame and VBR analysis, M3U/M3U8 playlists |
-| 33 | [`@deckyard/ngs`](https://github.com/deckyard/deck-ngs) | Streaming NGS file formats, read QC, interval arithmetic and pipeline orchestration |
-| 34 | [`@deckyard/oauthext`](https://github.com/deckyard/deck-oauthext) | Vendor OAuth2 over the bundled `oauth` module: Google and Microsoft presets, Google service accounts |
-| 35 | [`@deckyard/onvif`](https://github.com/deckyard/deck-onvif) | IP cameras and NVRs over ONVIF: discovery, device, media streams and snapshots, PTZ, imaging and events |
-| 36 | [`@deckyard/openai`](https://github.com/deckyard/deck-openai) | A client for OpenAI-compatible APIs (OpenAI, Ollama, vLLM, OpenRouter, Azure): chat with tools and structured output, embeddings, models |
-| 37 | [`@deckyard/prometheus`](https://github.com/deckyard/deck-prometheus) | Prometheus metrics in the text exposition format, and queries against its HTTP API |
-| 38 | [`@deckyard/proxmox`](https://github.com/deckyard/deck-proxmox) | A client for the Proxmox VE API: guests, power, snapshots, storage and tasks |
-| 39 | [`@deckyard/routeros`](https://github.com/deckyard/deck-routeros) | A friendly layer over the MikroTik RouterOS API |
-| 40 | [`@deckyard/seafile`](https://github.com/deckyard/deck-seafile) | A client for the Seafile Web API: libraries, files, links, trash, tokens and search |
-| 41 | [`@deckyard/sealbox`](https://github.com/deckyard/deck-sealbox) | One-call encryption formats on top of `crypto`: sealed boxes, encrypt-then-MAC, Fernet |
-| 42 | [`@deckyard/sheets`](https://github.com/deckyard/deck-sheets) | ODS, XLSX and Gnumeric over one cell model, with a CSV bridge |
-| 43 | [`@deckyard/slack`](https://github.com/deckyard/deck-slack) | Post messages to Slack through an Incoming Webhook |
-| 44 | [`@deckyard/statfiles`](https://github.com/deckyard/deck-statfiles) | Readers for SPSS, Stata and SAS data files: .sav, .zsav, .por, .dta, .xpt and .sas7bdat with value labels and missing codes |
-| 45 | [`@deckyard/statsd`](https://github.com/deckyard/deck-statsd) | StatsD over UDP: counters, gauges, timings and sets, with DogStatsD tags and batching |
-| 46 | [`@deckyard/synology`](https://github.com/deckyard/deck-synology) | Synology DSM Web API: File Station, virtual machines, users and shares, administration, Container Manager |
-| 47 | [`@deckyard/telegram`](https://github.com/deckyard/deck-telegram) | A Telegram Bot API client |
-| 48 | [`@deckyard/unraid`](https://github.com/deckyard/deck-unraid) | A client for the Unraid GraphQL API: array, disks, shares, Docker containers, VMs, notifications |
-| 49 | [`@deckyard/vies`](https://github.com/deckyard/deck-vies) | EU VAT number validation through the European Commission's VIES service, with offline syntax checks and a consultation number as proof |
-| 50 | [`@deckyard/virtualbox`](https://github.com/deckyard/deck-virtualbox) | Oracle VirtualBox 7 through VBoxManage: machines, power, snapshots, clones, OVA import and export, guest control |
-| 51 | [`@deckyard/vmware`](https://github.com/deckyard/deck-vmware) | A client for the vSphere Automation REST API of vCenter: inventory and VM power |
+| 8 | [`@deckyard/docs`](https://github.com/deckyard/deck-docs) | Read, edit and write word-processing documents: DOCX, ODT and RTF over one document model, with a doctree bridge |
+| 9 | [`@deckyard/epub`](https://github.com/deckyard/deck-epub) | Read and write EPUB books: metadata, chapters, table of contents, images and styles |
+| 10 | [`@deckyard/escl`](https://github.com/deckyard/deck-escl) | Network document scanners over eSCL (AirScan, Mopria): discovery, capabilities, scans to pages, files or PDF |
+| 11 | [`@deckyard/exif`](https://github.com/deckyard/deck-exif) | Read, change and strip EXIF metadata in JPEG, PNG and WebP: tags, GPS, dates, thumbnails and privacy stripping |
+| 12 | [`@deckyard/fhir`](https://github.com/deckyard/deck-fhir) | An HL7 FHIR R4 / R5 REST client: search with paging, versioned updates, transactions, operations, SMART backend services |
+| 13 | [`@deckyard/forensicgenetics`](https://github.com/deckyard/deck-forensicgenetics) | STR match probabilities, kinship and paternity likelihood ratios, pedigrees, mtDNA / Y-STR lineage markers |
+| 14 | [`@deckyard/forgejo`](https://github.com/deckyard/deck-forgejo) | Forgejo REST API (Codeberg or self-hosted): repositories, issues, pull requests, releases with assets, files |
+| 15 | [`@deckyard/frigate`](https://github.com/deckyard/deck-frigate) | Frigate NVR REST API: events, review items, recordings, clips and snapshots, exports, camera switches, config and stats |
+| 16 | [`@deckyard/fsm`](https://github.com/deckyard/deck-fsm) | Finite state machines: guards, hooks, definition checks, TOML/YAML/JSON loading, Mermaid and Graphviz diagrams |
+| 17 | [`@deckyard/gemini`](https://github.com/deckyard/deck-gemini) | A client for the Google Gemini API: generate content with tools, structured output and thinking, embeddings, files, context caching |
+| 18 | [`@deckyard/geo`](https://github.com/deckyard/deck-geo) | GPX, KML, KMZ, GeoJSON and GML over one point model, with geodesy, track statistics, geohashes and map tiles |
+| 19 | [`@deckyard/git`](https://github.com/deckyard/deck-git) | Git repositories through the git command line: status, history, branches and remotes, hardened for untrusted input |
+| 20 | [`@deckyard/github`](https://github.com/deckyard/deck-github) | A client for the GitHub REST and GraphQL API: repositories, issues, pull requests, releases with assets, branches, tags, files and Actions |
+| 21 | [`@deckyard/gitlab`](https://github.com/deckyard/deck-gitlab) | A client for the GitLab REST and GraphQL API: projects, issues, merge requests, pipelines, releases, branches, tags and files |
+| 22 | [`@deckyard/gotify`](https://github.com/deckyard/deck-gotify) | Push notifications to a Gotify server |
+| 23 | [`@deckyard/hl7`](https://github.com/deckyard/deck-hl7) | HL7 v2 messages: parse, read and build with terser paths, acknowledgements, and an MLLP client and server |
+| 24 | [`@deckyard/influxdb`](https://github.com/deckyard/deck-influxdb) | InfluxDB 1.x, 2.x and 3.x: line-protocol writes, InfluxQL and Flux queries |
+| 25 | [`@deckyard/jellyfin`](https://github.com/deckyard/deck-jellyfin) | A client for the Jellyfin media server: libraries, search, resume and next up, played marks, images, users, tasks, sessions |
+| 26 | [`@deckyard/jsonpath`](https://github.com/deckyard/deck-jsonpath) | RFC 9535 JSONPath queries, checked against the official compliance test suite |
+| 27 | [`@deckyard/jsonschema`](https://github.com/deckyard/deck-jsonschema) | Validate JSON values against JSON Schema draft 2020-12, checked against the official test suite |
+| 28 | [`@deckyard/koofr`](https://github.com/deckyard/deck-koofr) | A client for the Koofr cloud storage API: mounts, files, search, public links, receivers and the trash |
+| 29 | [`@deckyard/mactelnet`](https://github.com/deckyard/deck-mactelnet) | MAC-Telnet: a RouterOS console by MAC address, to bootstrap a router with no IP |
+| 30 | [`@deckyard/magick`](https://github.com/deckyard/deck-magick) | Image processing through the ImageMagick 7 command line, with safe defaults for untrusted images |
+| 31 | [`@deckyard/mikrotik`](https://github.com/deckyard/deck-mikrotik) | The MikroTik RouterOS API: commands, queries and /listen streams over TCP or api-ssl |
+| 32 | [`@deckyard/money`](https://github.com/deckyard/deck-money) | Exact currency amounts in minor units: ISO 4217 currencies, rounding modes, allocation, exchange |
+| 33 | [`@deckyard/mp3`](https://github.com/deckyard/deck-mp3) | ID3v2.2/2.3/2.4 and ID3v1.1 tags, artwork, MPEG frame and VBR analysis, M3U/M3U8 playlists |
+| 34 | [`@deckyard/ngs`](https://github.com/deckyard/deck-ngs) | Streaming NGS file formats, read QC, interval arithmetic and pipeline orchestration |
+| 35 | [`@deckyard/oauthext`](https://github.com/deckyard/deck-oauthext) | Vendor OAuth2 over the bundled `oauth` module: Google and Microsoft presets, Google service accounts |
+| 36 | [`@deckyard/onedrive`](https://github.com/deckyard/deck-onedrive) | OneDrive and SharePoint document libraries through Microsoft Graph: files, uploads, delta, sharing, versions |
+| 37 | [`@deckyard/onvif`](https://github.com/deckyard/deck-onvif) | IP cameras and NVRs over ONVIF: discovery, device, media streams and snapshots, PTZ, imaging and events |
+| 38 | [`@deckyard/openai`](https://github.com/deckyard/deck-openai) | A client for OpenAI-compatible APIs (OpenAI, Ollama, vLLM, OpenRouter, Azure): chat with tools and structured output, embeddings, models |
+| 39 | [`@deckyard/prometheus`](https://github.com/deckyard/deck-prometheus) | Prometheus metrics in the text exposition format, and queries against its HTTP API |
+| 40 | [`@deckyard/proxmox`](https://github.com/deckyard/deck-proxmox) | A client for the Proxmox VE API: guests, power, snapshots, storage and tasks |
+| 41 | [`@deckyard/routeros`](https://github.com/deckyard/deck-routeros) | A friendly layer over the MikroTik RouterOS API |
+| 42 | [`@deckyard/seafile`](https://github.com/deckyard/deck-seafile) | A client for the Seafile Web API: libraries, files, links, trash, tokens and search |
+| 43 | [`@deckyard/sealbox`](https://github.com/deckyard/deck-sealbox) | One-call encryption formats on top of `crypto`: sealed boxes, encrypt-then-MAC, Fernet |
+| 44 | [`@deckyard/sheets`](https://github.com/deckyard/deck-sheets) | ODS, XLSX and Gnumeric over one cell model, with a CSV bridge |
+| 45 | [`@deckyard/slack`](https://github.com/deckyard/deck-slack) | Post messages to Slack through an Incoming Webhook |
+| 46 | [`@deckyard/statfiles`](https://github.com/deckyard/deck-statfiles) | Readers for SPSS, Stata and SAS data files: .sav, .zsav, .por, .dta, .xpt and .sas7bdat with value labels and missing codes |
+| 47 | [`@deckyard/statsd`](https://github.com/deckyard/deck-statsd) | StatsD over UDP: counters, gauges, timings and sets, with DogStatsD tags and batching |
+| 48 | [`@deckyard/synology`](https://github.com/deckyard/deck-synology) | Synology DSM Web API: File Station, virtual machines, users and shares, administration, Container Manager |
+| 49 | [`@deckyard/telegram`](https://github.com/deckyard/deck-telegram) | A Telegram Bot API client |
+| 50 | [`@deckyard/unraid`](https://github.com/deckyard/deck-unraid) | A client for the Unraid GraphQL API: array, disks, shares, Docker containers, VMs, notifications |
+| 51 | [`@deckyard/vies`](https://github.com/deckyard/deck-vies) | EU VAT number validation through the European Commission's VIES service, with offline syntax checks and a consultation number as proof |
+| 52 | [`@deckyard/virtualbox`](https://github.com/deckyard/deck-virtualbox) | Oracle VirtualBox 7 through VBoxManage: machines, power, snapshots, clones, OVA import and export, guest control |
+| 53 | [`@deckyard/vmware`](https://github.com/deckyard/deck-vmware) | A client for the vSphere Automation REST API of vCenter: inventory and VM power |
 
 Each deck's README links its documentation and says which Jennifer version it
 needs.
@@ -129,6 +131,8 @@ Deckyard later.
 
 Every deck welcomes co-maintainers, and some are looking for one - see the
 `help wanted` label. Fixes, tests and documentation are welcome everywhere.
+[IDEAS.md](https://github.com/deckyard/.github/blob/main/IDEAS.md) collects
+ideas for new decks and for changes to existing ones.
 [CONTRIBUTING.md](https://github.com/deckyard/.github/blob/main/CONTRIBUTING.md)
 explains how a deck is maintained, how a deck is promoted to Deckyard, and
 what happens to a deck that loses its maintainer.
