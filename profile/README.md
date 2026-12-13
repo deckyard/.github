@@ -35,7 +35,7 @@ live in Deckyard's sister organisation, [Skiffyard](https://github.com/skiffyard
 | 2 | [`@deckyard/anthropic`](https://github.com/deckyard/deck-anthropic) | A client for Anthropic's Claude Messages API: tool use, thinking, prompt caching, token counting and message batches |
 | 3 | [`@deckyard/astm`](https://github.com/deckyard/deck-astm) | The ASTM protocol of clinical lab instruments (CLSI LIS01-A2 / LIS02-A2): results, orders and host queries over TCP or serial |
 | 4 | [`@deckyard/bioinformatics`](https://github.com/deckyard/deck-bioinformatics) | Sequence manipulation for DNA, RNA and protein |
-| 5 | [`@deckyard/cloudstorage`](https://github.com/deckyard/deck-cloudstorage) | One file API over Koofr, Seafile, OneDrive, WebDAV and S3: put, get, listDir, stat, mkdirAll, remove, move and copy |
+| 5 | [`@deckyard/cloudstorage`](https://github.com/deckyard/deck-cloudstorage) | One file API over Koofr, Seafile, OneDrive, WebDAV and S3: put, get, listDir, stat, exists, mkdirAll, remove, move and copy |
 | 6 | [`@deckyard/codehost`](https://github.com/deckyard/deck-codehost) | One API over GitHub, GitLab and Forgejo: repositories, issues, pull and merge requests, releases, branches, tags, files and commit statuses |
 | 7 | [`@deckyard/discord`](https://github.com/deckyard/deck-discord) | Post messages to a Discord channel through a webhook |
 | 8 | [`@deckyard/docker`](https://github.com/deckyard/deck-docker) | A client for the Docker Engine API (and Podman's): containers, images, networks, volumes, exec and system |
@@ -60,7 +60,7 @@ live in Deckyard's sister organisation, [Skiffyard](https://github.com/skiffyard
 | 27 | [`@deckyard/jsonpath`](https://github.com/deckyard/deck-jsonpath) | RFC 9535 JSONPath queries, checked against the official compliance test suite |
 | 28 | [`@deckyard/jsonschema`](https://github.com/deckyard/deck-jsonschema) | Validate JSON values against JSON Schema draft 2020-12, checked against the official test suite |
 | 29 | [`@deckyard/koofr`](https://github.com/deckyard/deck-koofr) | A client for the Koofr cloud storage API: mounts, files, search, public links, receivers and the trash |
-| 30 | [`@deckyard/llm`](https://github.com/deckyard/deck-llm) | One chat API over OpenAI, Anthropic and Gemini: neutral requests, tool loops, streaming and one error type |
+| 30 | [`@deckyard/llm`](https://github.com/deckyard/deck-llm) | One chat API over OpenAI, Anthropic and Gemini: neutral requests, replies, tool loops, streaming and one error type |
 | 31 | [`@deckyard/mactelnet`](https://github.com/deckyard/deck-mactelnet) | MAC-Telnet: a RouterOS console by MAC address, to bootstrap a router with no IP |
 | 32 | [`@deckyard/magick`](https://github.com/deckyard/deck-magick) | Image processing through the ImageMagick 7 command line, with safe defaults for untrusted images |
 | 33 | [`@deckyard/mikrotik`](https://github.com/deckyard/deck-mikrotik) | The MikroTik RouterOS API: commands, queries and /listen streams over TCP or api-ssl |
