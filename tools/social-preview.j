@@ -229,21 +229,21 @@ func textAt(x as int, y as int, size as int, colour as string, bold as bool, con
 /**
  * The card's SVG.
  *
- * @param faces {Faces} the faces, for measuring
+ * @param facesArg {Faces} the faces, for measuring
  * @param b {Brand} how the card looks
  * @param c {Card} the deck
  * @return {string} the SVG document
  */
-func render(faces as Faces, b as Brand, c as Card) {
+func render(facesArg as Faces, b as Brand, c as Card) {
     def nameSize as int init NAME_SIZE;
-    while ($nameSize > NAME_MIN and widthOf($faces.bold, $c.name, $nameSize) > TEXT_WIDTH) {
+    while ($nameSize > NAME_MIN and widthOf($facesArg.bold, $c.name, $nameSize) > TEXT_WIDTH) {
         $nameSize = $nameSize - 2;
     }
     def textSize as int init TEXT_SIZE;
-    def lines as list of string init wrap($faces.regular, $c.description, $textSize, TEXT_WIDTH);
+    def lines as list of string init wrap($facesArg.regular, $c.description, $textSize, TEXT_WIDTH);
     while ($textSize > TEXT_MIN and len($lines) > MAX_LINES) {
         $textSize = $textSize - 1;
-        $lines = wrap($faces.regular, $c.description, $textSize, TEXT_WIDTH);
+        $lines = wrap($facesArg.regular, $c.description, $textSize, TEXT_WIDTH);
     }
     if (len($lines) > MAX_LINES) {
         fail($c.dir + ": the description needs more than " + convert.toString(MAX_LINES) +
@@ -373,10 +373,10 @@ func manifestOf(dir as string) {
  * description, or a scope without a brand gives a card with an empty name.
  *
  * @param dir {string} the deck's directory
- * @param brands {map of string to Brand} the brands, by scope
+ * @param brandsArg {map of string to Brand} the brands, by scope
  * @return {Card} the card
  */
-func cardOf(dir as string, brands as map of string to Brand) {
+func cardOf(dir as string, brandsArg as map of string to Brand) {
     def none as Card init Card{dir: $dir, scope: "", name: "", description: "", org: "", repo: ""};
     def m as map of string to string init manifestOf($dir);
     if (not maps.has($m, "name") or $m["description"] == "") {
@@ -384,12 +384,12 @@ func cardOf(dir as string, brands as map of string to Brand) {
     }
     def full as string init $m["name"];
     def slash as int init strings.indexOf($full, "/");
-    if ($slash < 1 or not maps.has($brands, $full[..$slash])) {
+    if ($slash < 1 or not maps.has($brandsArg, $full[..$slash])) {
         return $none;
     }
     def scope as string init $full[..$slash];
     def name as string init $full[$slash + 1..];
-    def org as string init $brands[$scope].org;
+    def org as string init $brandsArg[$scope].org;
     def repo as string init "deck-" + $name;
     # https://github.com/<org>/<repo>, the repository the card is uploaded to.
     def home as string init $m["homepage"];
