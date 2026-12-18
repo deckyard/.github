@@ -37,7 +37,7 @@ live in Deckyard's sister organisation, [Skiffyard](https://github.com/skiffyard
 | 4 | [`@deckyard/bioinformatics`](https://github.com/deckyard/deck-bioinformatics) | Sequence manipulation for DNA, RNA and protein |
 | 5 | [`@deckyard/cloudstorage`](https://github.com/deckyard/deck-cloudstorage) | One file API over Koofr, Seafile, OneDrive, WebDAV and S3: put, get, listDir, stat, exists, mkdirAll, remove, move and copy |
 | 6 | [`@deckyard/codehost`](https://github.com/deckyard/deck-codehost) | One API over GitHub, GitLab and Forgejo: repositories, issues, pull and merge requests, releases, branches, tags, files and commit statuses |
-| 7 | [`@deckyard/discord`](https://github.com/deckyard/deck-discord) | Post messages to a Discord channel through a webhook |
+| 7 | [`@deckyard/discord`](https://github.com/deckyard/deck-discord) | Discord webhooks and bot API: slash commands and buttons through the interactions endpoint, and gateway events for messages, reactions and members |
 | 8 | [`@deckyard/docker`](https://github.com/deckyard/deck-docker) | A client for the Docker Engine API (and Podman's): containers, images, networks, volumes, exec and system |
 | 9 | [`@deckyard/docs`](https://github.com/deckyard/deck-docs) | Read, edit and write word-processing documents: DOCX, ODT and RTF over one document model, with a doctree bridge |
 | 10 | [`@deckyard/epub`](https://github.com/deckyard/deck-epub) | Read and write EPUB books: metadata, chapters, table of contents, images and styles |
