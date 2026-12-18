@@ -14,13 +14,15 @@ once there is one.
 
 - [New decks](#new-decks)
   - [Cloud and SaaS](#cloud-and-saas)
+  - [Clusters and HPC](#clusters-and-hpc)
+  - [Crypto and tokens](#crypto-and-tokens)
   - [Documents and data formats](#documents-and-data-formats)
   - [Downloads and torrents](#downloads-and-torrents)
   - [Genetics](#genetics)
   - [Home and LAN devices](#home-and-lan-devices)
   - [Mail](#mail)
   - [Money and payments](#money-and-payments)
-  - [Tooling](#tooling)
+  - [Remote access](#remote-access)
 - [Changes to existing decks](#changes-to-existing-decks)
 
 ## New decks
@@ -36,6 +38,19 @@ once there is one.
 | `spotify` | The Spotify Web API (`https://api.spotify.com/v1`, JSON): catalog search and lookups (artists, albums, tracks), the user's library and playlists (paged through `next`), and remote control of the user's devices (now playing, play, pause, skip, queue, volume). Client credentials for the catalog; authorization code with PKCE and refresh-token rotation for user data (`oauthext`), the scopes asked per feature. Backoff on `429` with `Retry-After`. Metadata and control only, never audio. Constraints to check against Spotify's current terms first: playback control needs Premium, new apps start in a development mode limited to allow-listed users, some endpoints (recommendations, audio features) are closed to new apps, and the developer terms forbid storing content or training models on it. Tests against recorded responses. |
 | `twilio` | The Twilio REST API: Basic auth (account SID and auth token), form-encoded requests, JSON responses paged through `next_page_uri`, conveniences for messages, calls and Verify. Webhooks verified by HMAC-SHA1 over the full URL plus the sorted POST parameters. Test credentials and magic numbers make it testable without charges. |
 
+### Clusters and HPC
+
+| Deck | Idea |
+| ---- | ---- |
+| `slurm` (`@skiffyard`) | The Slurm workload manager through its commands, on the login node or remote over `ssh` below (`BatchMode=yes`, the user's keys, agent, `~/.ssh/config` and jump hosts; a ControlMaster socket the user opened for clusters that ask for a one-time password at every login; host keys never accepted by the deck). One run-an-argv layer under both backends, faked in the tests by `ssh`, `sbatch`, `squeue` and `sacct` scripts replaying recorded output. A job spec as a struct (script, partition, time, nodes, tasks, CPUs per task, memory, `gres`, output and error files, environment) rendered into the `#SBATCH` header, refusing newlines in any value; every value sent through `ssh` quoted by that deck. `submit` (`sbatch --parsable`), `status` (`squeue --json`, `sacct --json` from Slurm 21.08; `--parsable2` with fixed fields before), `wait` by polling with backoff (never `sbatch --wait`, which holds the session for the job's lifetime), the final state from `sacct`, or `scontrol show job` on clusters without accounting (kept only minutes after the end); states COMPLETED, FAILED, CANCELLED, TIMEOUT, OUT_OF_MEMORY, NODE_FAIL, PREEMPTED and the `exit:signal` code as typed fields; `cancel`. A workspace on the shared filesystem the compute nodes see (`mktemp -d` under a configured base such as `$SCRATCH`), files sent and results fetched by pattern through `ssh`, and one call for the round trip: connect, upload, submit, wait, fetch, delete, with `scancel` and the workspace removed on any error (kept on request, for debugging). Job arrays, dependencies (`afterok`) and a `slurmrestd` backend (JWT) later. `exec` and `fs`, default binary only. A CI run against a Slurm cluster in containers as an optional second gate. |
+
+### Crypto and tokens
+
+| Deck | Idea |
+| ---- | ---- |
+| `cose` | COSE (RFC 9052 / 9053) on core `cbor` and `crypto`: `COSE_Sign1` / `COSE_Sign`, `COSE_Mac0` / `COSE_Mac`, `COSE_Encrypt0` / `COSE_Encrypt`, the protected header as a bstr and the `Sig_structure` / `MAC_structure` / `Enc_structure` built byte-exact; `COSE_Key` and key sets with int labels (`setIntKey`). Algorithms core already has: ES256 / ES384 (`crypto.sign` gives R\|\|S, as COSE wants), EdDSA (Ed25519), PS256.., HMAC 256/64.., A128GCM.., ChaCha20/Poly1305, `direct` and direct+HKDF (`deriveKey`), A128KW.. (RFC 3394 in `.j` over `"aes-ecb-nopad"`). CWT (RFC 8392) claims with the same checks as `jwt.verify` (`exp nbf iss aud`, one pinned algorithm) would come next. Core gaps: `cbor` refuses tags other than 0 / 1 (and the bignum and self-describe tags), so COSE's own tags (16-18, 96-98, CWT's 61) and tags inside a payload wait for [M33.12](https://github.com/jennifer-language/jennifer/blob/main/docs/roadmap.md) (any tag); ECDH-ES / ECDH-SS need `crypto.agree` on the NIST curves, today X25519 only: [M33.11](https://github.com/jennifer-language/jennifer/blob/main/docs/roadmap.md). |
+| `jose` | The JOSE parts core `jwt` leaves out: JWE (RFC 7516) compact and JSON serialisation with `RSA-OAEP` / `RSA-OAEP-256` (`crypto.wrap`), `dir`, `A128KW`.. (RFC 3394 in `.j`), `A128GCMKW`.., `PBES2-HS256+A128KW`.. (`deriveKey` pbkdf2), and content encryption `A128GCM`.. and `A128CBC-HS256`.. (`"aes-cbc"` plus HMAC, compared in constant time); general and flattened JWS JSON serialisation with several signatures, detached and unencoded payloads (RFC 7797); building JWKs from keys beyond `jwkPublic` (thumbprints come to core `jwt` in [M33.13](https://github.com/jennifer-language/jennifer/blob/main/docs/roadmap.md)). Nested JWT (sign then encrypt) on top of core `jwt`. Kept out of core `jwt` on purpose: JWE is a large surface with a history of traps (RSA1_5 padding oracles, invalid-curve ECDH, attacker-chosen PBES2 counts), so the deck refuses `RSA1_5` and `zip`, caps `p2c`, and fixes ship without an interpreter release. Same core gap as `cose` for `ECDH-ES` on P-256 / P-384 ([M33.11](https://github.com/jennifer-language/jennifer/blob/main/docs/roadmap.md)); ECDH-ES with X25519 (RFC 8037) works today. |
+
 ### Documents and data formats
 
 | Deck | Idea |
@@ -48,7 +63,6 @@ once there is one.
 
 | Deck | Idea |
 | ---- | ---- |
-| `download` | HTTP(S) downloads over core `http`: a `.part` file resumed by `Range` and checked by ETag / Last-Modified, retries, mirrors, sha256 or checksum-file verification, optional Ed25519 signature. The body streamed into the `.part` file (`http.openStream`); `.torrent` web seeds (BEP 19) later. `net`. |
 | `torrent` | BitTorrent metadata only: strict bencode, v1 / v2 / hybrid `.torrent` read and create, info hashes, magnet links, piece verification, HTTP and UDP tracker announce and scrape. Never a peer client. |
 | torrent client control (no name yet) | Drives a running Transmission, qBittorrent or Deluge over its RPC or Web API (add, progress, limits, remove), with `torrent` supplying hashes and magnet links. |
 
@@ -90,41 +104,38 @@ LAN appliances and servers, usually behind a self-signed certificate.
 | `paypal` | The PayPal REST API: OAuth2 client credentials (core `oauth.clientCredentials`) for a bearer token kept until it expires; live and sandbox hosts; Orders v2, Payments v2 (captures, refunds, authorizations), Subscriptions and Payouts; a `PayPal-Request-Id` per mutating call; PayPal's error object (`name`, `details[]`, `debug_id`) as a typed error. Webhooks verified through `verify-webhook-signature`. Testable with sandbox accounts. |
 | `stripe` | The Stripe API: bearer auth, a pinned `Stripe-Version`, an `Idempotency-Key` per mutating call, paging through `has_more` / `starting_after`, Stripe's error object as typed errors. Requests are form-encoded with nested bracket keys (`line_items[0][price]=...`), so the deck carries a `json.Value` to bracket-form encoder. Webhook verification is in core (`webhook.stripeVerify`). Tested against `stripe-mock`. |
 
-### Tooling
+### Remote access
 
 | Deck | Idea |
 | ---- | ---- |
-| `grimoire-plugin` | Grimoire's plugin kit (`src/pluginkit.j`: the request and reply contract, typed settings, `chapter:line` errors, CommonMark fences, `_generated` links, content-hash names, running a program, bounded concurrent work) as a deck of its own, so a plugin declares it under `[decks]` instead of copying the file; depending on Grimoire itself would vendor all of it (about 900 KB) into every plugin. Grimoire would vendor the deck too, so each of its packaging paths (image, `.deb`, Arch, Pages) needs a vendoring step first. |
+| `ssh` (`@deckyard`) | A driver for the system OpenSSH (`ssh`, `scp`), not an SSH implementation: the user's keys, agent, `~/.ssh/config`, `ProxyJump`, certificates, FIDO keys and Kerberos come from OpenSSH unchanged. A `Host` struct (destination, port, identity file, jump host, extra `-o` options) and `run(host, argv, opts?)`: the remote argv quoted for the remote shell word by word (`ssh` joins its arguments into one command line, so an unquoted value is a command), stdin, a timeout, exit code and streams in an `os.Result`; 255 (OpenSSH's own failure) told apart from the remote program's exit as a typed error. `BatchMode=yes` by default, so a password or host-key prompt fails instead of hanging; host keys checked against `known_hosts` and never accepted by the deck (`StrictHostKeyChecking=yes`, `accept-new` only on request). ControlMaster: `openMaster` / `closeMaster` on a socket in a private directory, so many calls share one login and a cluster that asks for a one-time password asks once (the user can open the master themselves and pass the socket). Files: `upload` / `download` of a directory as a tar stream through one connection (`tar` on both ends), `scp` for single files, a remote `mktemp -d` workspace removed by `cleanup`; size caps on what is fetched. Tests with a fake `ssh` that records its argv and replays answers, the quoting checked against a real `sh`; an optional gate against an `sshd` container. `exec` and `fs`, default binary only. Users: `virtualbox` first, whose `remote(prefix)` runs `VBoxManage` under an `["ssh", "user@host"]` prefix with its own `sh` quoting (`\` and `!` refused), a deadline that ends only the local client, no shared login and no test against a real `ssh`; the deck's quoting keeps virtualbox's rules, so moving `remote` onto it changes nothing a caller sees. Then `slurm`, `docker`'s `ssh://` addresses (below), and any deck that today can only reach a host's API. |
 
 ## Changes to existing decks
 
-### `@deckyard/discord`: the gateway
+### `@deckyard/docker`: `ssh://` addresses
 
-The deck answers slash commands and buttons through its interactions endpoint
-and sends with a bot token. A bot that reads messages, rather than answering
-commands, needs the live connection:
+`client` refuses `ssh://user@host` with a hint, so a daemon elsewhere is
+reached only through a tunnel the user builds or an https socket proxy.
+Docker's own client takes `ssh://` (as `DOCKER_HOST` and contexts write it)
+and runs `docker system dial-stdio` on the remote host over `ssh`, speaking
+HTTP to the daemon through that process's stdin and stdout.
 
-- **Gateway** over the `websocket` module: identify with intents, heartbeat,
-  resume after a drop, a bounded event queue, typed events for messages,
-  reactions and members.
-- **Offline tests**: a fake gateway server.
-
-### `@deckyard/oauthext`: Microsoft national clouds
-
-`microsoft(tenant, clientId, clientSecret, scope)` fixes the login host to
-`login.microsoftonline.com`, so tenants in the national clouds cannot sign in
-through it:
-
-| Cloud | Login host |
-| ----- | ---------- |
-| US Government (GCC High, DoD) | `login.microsoftonline.us` |
-| China (21Vianet) | `login.chinacloudapi.cn` |
-
-- **Login host as an option** on `microsoft`, default the global host; the
-  tenant check stays. The shape follows DRAFT#36 (one name per operation, an
-  optional trailing options struct) rather than a `microsoftAt` beside it.
-- **Only the login side**: the API hosts and scopes differ per cloud too
-  (`graph.microsoft.us`, `outlook.office365.us`, ...), and the caller or the
-  deck using the token sets those. `@deckyard/onedrive` does that with
-  `configAt` and `withGraphUrl` and needs no change.
-- **Wait for a user** with a national-cloud tenant; until then no deck needs it.
+- **Over `@deckyard/ssh`:** the address parsed as Docker parses it
+  (`ssh://[user@]host[:port][/socket]`), the login, host-key and
+  ControlMaster rules from `ssh`; the remote host needs the `docker` CLI, as
+  for Docker's client. `exec` joins the deck's `net`.
+- **Core gap:** `http` speaks over TCP only, neither over a Unix socket (the
+  same gap as `unix://`) nor over a child process's pipes:
+  [M33.16](https://github.com/jennifer-language/jennifer/blob/main/docs/roadmap.md)
+  (a child's stdin and stdout as a `net.Conn`) and
+  [M33.17](https://github.com/jennifer-language/jennifer/blob/main/docs/roadmap.md)
+  (`http` over a `unix:` socket, and `http.connectOver` a given
+  connection). `unix://` needs only M33.17.
+- **Not a forwarded loopback port** (`ssh -L 127.0.0.1:N:/var/run/docker.sock`)
+  as the default, although it works today through the `tcp://` path: the
+  daemon's socket is root on the remote host, and a loopback port gives that
+  to every local user. At most an opt-in for a single-user machine, named as
+  such.
+- **Tests:** a fake `ssh` that runs a stub `dial-stdio` answering recorded
+  daemon responses; the address parser against Docker's forms.
+- **Wait for** the `ssh` deck and Jennifer 0.32.0 (M33.16, M33.17).
